@@ -1469,7 +1469,7 @@ section h2 {
 }
 /* Color verde corporativo para checks y detalles */
 .check-list li::before {
-    content: "✔";
+    content: none;
     color: #22c55e;
     font-weight: bold;
 }
@@ -2877,7 +2877,7 @@ section h2 {
 }
 /* Color verde corporativo para checks y detalles */
 .check-list li::before {
-    content: "✔";
+    content: none;
     color: #22c55e;
     font-weight: bold;
 }

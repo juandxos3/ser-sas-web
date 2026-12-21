@@ -12,11 +12,10 @@
   <link rel="preload" as="font" href="fonts/font-6.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="fonts/font-11.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="imagenes/fondocontacto.jpeg" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261019-performance-ratio">
+  <link rel="stylesheet" href="styles.css?v=20261221-sin-emojis">
   <link rel="stylesheet" href="menu.css?v=20261013-all-seams">
   <script src="ser-metrics.js?v=20261019-ga4" defer></script>
   <script src="quote-prefill.js?v=20261019-services" defer></script>
-  <link rel="stylesheet" href="ser-corporativo.css?v=20261221-sobrio">
 </head>
 
 <body>
@@ -39,8 +38,8 @@
     <li><a href="nosotros.html">Quiénes somos</a></li>
     <li>
       <a class="ser-services-link" href="servicios.html">Servicios</a>
-      <button type="button" class="ser-desktop-trigger" aria-expanded="false" aria-controls="ser-servicios">Servicios <span aria-hidden="true">⌄</span></button>
-      <button class="ser-subtoggle" type="button" aria-label="Mostrar servicios" aria-controls="ser-servicios" aria-expanded="false">⌄</button>
+      <button type="button" class="ser-desktop-trigger" aria-expanded="false" aria-controls="ser-servicios">Servicios <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button class="ser-subtoggle" type="button" aria-label="Mostrar servicios" aria-controls="ser-servicios" aria-expanded="false"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="ser-dropdown" id="ser-servicios">
         <a class="ser-all-services" href="servicios.html">Ver todos los servicios</a>
         <a href="servicios.html#alquiler">Alquiler de baños</a>
@@ -87,8 +86,8 @@
     <div class="contacto-container">
       
       <div class="contacto-form-box">
-        <h2>Datos para cotizar</h2>
-        <p style="margin-bottom: 25px; color: #64748b;">El formulario prepara un mensaje para que lo envíes por WhatsApp. El correo es opcional.</p>
+        <h2>Envíanos un mensaje</h2>
+        <p style="margin-bottom: 25px; color: #64748b;">Completa los datos básicos y abriremos WhatsApp con la información lista para enviar. El correo es opcional.</p>
         
         <form id="contactForm" class="main-form" style="scroll-margin-top: 110px;">
   <div class="form-group">
@@ -130,7 +129,7 @@
   </div>
 
   <div class="form-group">
-    <label for="cliente_mensaje">Detalles del servicio</label>
+    <label for="cliente_mensaje">Mensaje o Requerimiento</label>
     <textarea id="cliente_mensaje" rows="4" placeholder="Cuéntanos sobre tu proyecto..."></textarea>
   </div>
 
@@ -142,9 +141,8 @@
 
       <div class="contacto-info-box">
         <div class="info-item">
-          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
           <div>
-            <h3>Ubicación</h3>
+            <h3>Ubicación Principal</h3>
             <p>Puerto Triunfo, Oasis Puerto Gaitán, Meta</p>
           </div>
         </div>
@@ -163,9 +161,8 @@
         </div>
 
         <div class="info-item">
-          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></div>
           <div>
-            <h3>Correo electrónico</h3>
+            <h3>Correo Electrónico</h3>
             <p>comercialsersas1@gmail.com</p>
           </div>
         </div>
@@ -174,11 +171,11 @@
   <button class="ser-map-load" type="button"><strong>Campo Rubiales, Meta</strong><span>Ver mapa interactivo</span></button>
   <iframe class="ser-map-frame" title="Ubicación de Campo Rubiales" hidden 
     data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15919.167018318187!2d-71.4545536!3d3.7877732!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e1ec7ece517a879%3A0xf48d97e647c72d70!2sCAMPO%20RUBIALES!5e0!3m2!1ses!2sco!4v1715800000000!5m2!1ses!2sco" 
-    width="100%" height="350" style="border:0; border-radius: 6px;" allowfullscreen="" loading="lazy">
+    width="100%" height="350" style="border:0; border-radius: 20px;" allowfullscreen="" loading="lazy">
   </iframe>
   <noscript><a href="https://www.google.com/maps/search/?api=1&amp;query=Campo+Rubiales+Meta" target="_blank" rel="noopener noreferrer">Ver Campo Rubiales en Google Maps</a></noscript>
   <p style="text-align: center; margin-top: 10px; color: #64748b; font-size: 0.9rem;">
-    Cobertura principal: Campo Rubiales. También atendemos solicitudes en Puerto Gaitán.
+    Foco principal de atención: Campo Rubiales. También atendemos solicitudes en Puerto Gaitán.
   </p>
 </div>
 
@@ -186,8 +183,8 @@
   </section>
 
   </section>
-<button id="scrollToTop" class="btn-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
-  ↑
+<button id="scrollToTop" aria-label="Volver al inicio de la página" class="btn-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+  <svg aria-hidden="true" focusable="false" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
   <section class="client-proof" aria-labelledby="client-proof-title">
@@ -238,7 +235,7 @@
         </a>
       </div>
       <p class="footer-contact-extra">Puerto Triunfo, Oasis Puerto Gaitán</p>
-        <p class="footer-contact-extra"><a href="mailto:comercialsersas1@gmail.com">comercialsersas1@gmail.com</a></p>
+        <p class="footer-contact-extra">comercialsersas1@gmail.com</p>
       </div>
     </div>
 
