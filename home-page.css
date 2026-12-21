@@ -27,3 +27,44 @@
     display: none;
   }
 }
+
+/* El cursor ya no detiene la animación: el usuario decide con el botón. */
+.home-page .clients-slider-section.ser-carousel-playing .logos-track {
+  animation-play-state: running;
+}
+.home-page .clients-slider-section.ser-carousel-paused .logos-track {
+  animation-play-state: paused;
+}
+.home-page .clients-carousel-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin: -12px 0 18px;
+}
+.home-page .clients-carousel-controls[hidden] { display: none; }
+.home-page .clients-carousel-controls button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #c8dccc;
+  border-radius: 9px;
+  background: #fff;
+  color: #216e43;
+  font: 600 13px/1.4 Inter, sans-serif;
+  cursor: pointer;
+}
+.home-page .clients-carousel-controls button:focus-visible {
+  outline: 3px solid #21834c;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Reproducción solo tras una elección explícita del usuario. */
+  .home-page .clients-slider-section.ser-carousel-playing .logos-track {
+    animation: clients-marquee 67s linear infinite;
+    will-change: transform;
+  }
+  .home-page .clients-slider-section.ser-carousel-playing .logos-group[aria-hidden="true"] {
+    display: flex;
+  }
+  .home-page .clients-slider-section.ser-carousel-playing .slider-wrapper {
+    overflow: hidden;
+  }
+}
