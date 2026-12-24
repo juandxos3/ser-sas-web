@@ -64,7 +64,13 @@
   });
   function updateHeader() {
     if (!document.body.classList.contains('ser-menu-open')) {
-      header.classList.toggle('ser-scrolled', window.scrollY > 80);
+      // Dos umbrales evitan alternar por pequeños movimientos o scroll táctil.
+      const y = Math.max(0, window.scrollY);
+      if (header.classList.contains('ser-scrolled')) {
+        if (y <= 48) header.classList.remove('ser-scrolled');
+      } else if (y >= 96) {
+        header.classList.add('ser-scrolled');
+      }
     }
   }
   window.addEventListener('scroll', updateHeader, {passive: true});

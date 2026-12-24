@@ -601,3 +601,21 @@ header.ser-scrolled .logo { height: 54px !important; }
 .hero-nosotros ~ .cta-banner .leaf-shape .fill-bg {
   fill: #0f172a !important;
 }
+
+
+/* El bloque sticky conserva su espacio en el documento cuando la barra interna
+   se compacta. Evita relayout, corrección de scroll y parpadeo cerca del umbral. */
+header:has(.ser-nav) {
+  box-sizing: border-box;
+  min-height: 102px;
+  pointer-events: none;
+}
+header:has(.ser-nav) .nav-container {
+  pointer-events: auto;
+}
+@media (min-width: 769px) and (max-width: 1000px) {
+  header:has(.ser-nav) { min-height: 98px; }
+}
+@media (max-width: 768px) {
+  header:has(.ser-nav) { min-height: 82px; }
+}
