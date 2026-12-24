@@ -16,9 +16,10 @@
   <link rel="stylesheet" href="menu.css?v=20261013-all-seams">
   <script src="ser-metrics.js?v=20261019-ga4" defer></script>
   <script src="quote-prefill.js?v=20261019-services" defer></script>
+  <link rel="stylesheet" href="ser-identidad.css?v=20261224-unidad">
 </head>
 
-<body>
+<body class="ser-unified">
 
   <a href="https://wa.me/573204247437?text=Hola%20quiero%20información%20sobre%20el%20alquiler%20de%20baños%20portátiles" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
     <img src="imagenes/optimized/asset-9.webp" alt="WhatsApp" width="160" height="160">
@@ -68,12 +69,16 @@
   </div>
 </header>
 
-  <section class="hero hero-contacto">
-    <div class="hero-copy">
+  <main id="contenido-principal">
+  <section class="hero hero-contacto hero-interior">
+    <div class="ser-interior-inner">
+      <div class="hero-copy">
+        <span class="ser-hero-eyebrow">COTIZACIONES</span>
       <h1>Cotiza para tu proyecto en Campo Rubiales</h1>
       <p>Cuéntanos qué servicio necesitas y dónde será el proyecto. También atendemos solicitudes en Puerto Gaitán.</p>
+      </div>
+      <figure class="ser-interior-photo"><img src="imagenes/fondocontacto.jpeg" alt="Operación de SER S.A.S. en campo" fetchpriority="high" decoding="async"></figure>
     </div>
-    
     <div class="leaf-shape">
         <svg viewBox="0 -10 1200 130" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
             <path class="fill-bg" d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"></path>
@@ -86,15 +91,19 @@
     <div class="contacto-container">
       
       <div class="contacto-form-box">
-        <h2>Envíanos un mensaje</h2>
-        <p style="margin-bottom: 25px; color: #64748b;">Completa los datos básicos y abriremos WhatsApp con la información lista para enviar. El correo es opcional.</p>
+        <h2>Datos para cotizar</h2>
+        <p class="ser-form-intro">Completa los datos de tu proyecto. Prepararemos un mensaje en WhatsApp para que lo revises y envíes.</p>
         
-        <form id="contactForm" class="main-form" style="scroll-margin-top: 110px;">
+        <form id="contactForm" class="main-form">
   <div class="form-group">
     <label for="cliente_nombre">Nombre completo</label>
     <input type="text" id="cliente_nombre" autocomplete="name" placeholder="Ej: Juan Pérez" required>
   </div>
   
+  <div class="form-group">
+    <label for="cliente_empresa">Empresa (opcional)</label>
+    <input type="text" id="cliente_empresa" autocomplete="organization" placeholder="Razón social o nombre de la empresa" maxlength="150">
+  </div>
   <div class="form-group">
     <label for="cliente_email">Correo electrónico (opcional)</label>
     <input type="email" id="cliente_email" placeholder="nombre@correo.com" autocomplete="email">
@@ -128,13 +137,23 @@
     </select>
   </div>
 
+  <div class="ser-form-pair">
+    <div class="form-group">
+      <label for="cliente_cantidad">Cantidad o volumen (opcional)</label>
+      <input type="text" id="cliente_cantidad" placeholder="Ej. 10 unidades o 2 m³" maxlength="100">
+    </div>
+    <div class="form-group">
+      <label for="cliente_duracion">Duración o frecuencia (opcional)</label>
+      <input type="text" id="cliente_duracion" placeholder="Ej. 3 meses o 2 veces por semana" maxlength="100">
+    </div>
+  </div>
   <div class="form-group">
-    <label for="cliente_mensaje">Mensaje o Requerimiento</label>
+    <label for="cliente_mensaje">Detalles del proyecto</label>
     <textarea id="cliente_mensaje" rows="4" placeholder="Cuéntanos sobre tu proyecto..."></textarea>
   </div>
 
   <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer;">
-    Enviar por WhatsApp
+    Preparar cotización por WhatsApp
   </button>
 </form>
       </div>
@@ -180,9 +199,9 @@
 </div>
 
     </div>
+    </div>
   </section>
-
-  </section>
+</main>
 <button id="scrollToTop" aria-label="Volver al inicio de la página" class="btn-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
   <svg aria-hidden="true" focusable="false" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
@@ -257,7 +276,10 @@ function enviarAWhatsApp() {
   const telefono = document.getElementById('cliente_telefono').value;
   const zona = document.getElementById('cliente_zona').value;
   const servicio = document.getElementById('cliente_servicio').value;
-  const mensaje = document.getElementById('cliente_mensaje').value;
+  const mensaje = document.getElementById('cliente_mensaje').value.trim();
+  const empresa = document.getElementById('cliente_empresa').value.trim();
+  const cantidad = document.getElementById('cliente_cantidad').value.trim();
+  const duracion = document.getElementById('cliente_duracion').value.trim();
   const form = document.getElementById('contactForm');
   const telefonoEmpresa = "573204247437"; // Tu número
 
@@ -270,10 +292,13 @@ function enviarAWhatsApp() {
   // 3. Creamos el mensaje con formato profesional
   const texto = `*NUEVO CONTACTO WEB - SER SAS*\n\n` +
                 `*Nombre:* ${nombre}\n` +
+                (empresa ? `*Empresa:* ${empresa}\n` : '') +
                 `*Email:* ${email || 'No suministrado'}\n` +
                 `*Teléfono:* ${telefono}\n` +
                 `*Ubicación del proyecto:* ${zona}\n` +
                 `*Servicio:* ${servicio}\n` +
+                (cantidad ? `*Cantidad/volumen:* ${cantidad}\n` : '') +
+                (duracion ? `*Duración/frecuencia:* ${duracion}\n` : '') +
                 `*Mensaje:* ${mensaje || 'Sin mensaje adicional'}`;
 
   // 4. Creamos la URL de WhatsApp

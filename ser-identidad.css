@@ -1,0 +1,192 @@
+/* SER — identidad de campo: una paleta, una tipografía y menos adornos.
+   Archivo compartido, cargado después de las hojas históricas. */
+.ser-unified {
+  --ser-dark:#12382e; --ser-ink:#193f35; --ser-green:#21834c;
+  --ser-accent:#22c55e; --ser-paper:#f6f9fc; --ser-soft:#f3f8f4;
+  --ser-line:#dce7df; --ser-body:#435e54;
+  color:var(--ser-ink); font-family:Inter,Arial,sans-serif;
+}
+.ser-unified h1,.ser-unified h2,.ser-unified h3,.ser-unified h4 {
+  font-family:Montserrat,Inter,sans-serif; letter-spacing:-.025em;
+}
+.ser-unified section[id], .ser-unified h3[id] { scroll-margin-top:108px; }
+.ser-unified :is(a,button,input,select,textarea):focus-visible {outline:3px solid #32975b;outline-offset:3px;}
+.ser-unified header:has(.ser-nav) .nav-container {
+  border-radius:16px; box-shadow:0 2px 15px #12382e0d;
+}
+/* Portadas interiores: misma composición que Inicio, sin degradados ni texto sobre fotos. */
+.ser-unified .hero.hero-interior {
+  display:block!important; min-height:0!important; height:auto!important;
+  padding:clamp(38px,5vw,72px) 7% clamp(100px,11vw,150px)!important;
+  background:var(--ser-dark); color:#fff; text-align:left;
+}
+.ser-unified .hero-interior::before,.ser-unified .hero-interior::after {content:none!important;}
+.ser-interior-inner {
+  width:min(100%,1150px); margin:auto; display:grid;
+  grid-template-columns:1.08fr 1fr; align-items:center; gap:clamp(30px,5vw,72px);
+}
+.ser-unified .hero-interior .hero-copy {
+  width:100%; padding:0!important; border:0!important; text-align:left;
+}
+.ser-unified .hero-interior .ser-hero-eyebrow {
+  display:block; color:#b5efca; font:600 11px/1.4 Inter,sans-serif;
+  letter-spacing:1.8px; margin-bottom:20px;
+}
+.ser-unified .hero-interior h1 {
+  color:#fff; font-size:clamp(35px,4vw,54px)!important; line-height:1.13!important;
+  max-width:none!important; margin:0 0 20px!important; padding:0!important;
+  text-shadow:none!important; text-align:left!important; letter-spacing:-1.3px;
+}
+.ser-unified .hero-interior .hero-copy p {
+  color:#f0f5f1; font-size:16px!important; line-height:1.65!important;
+  max-width:515px; margin:0 0 20px!important; text-shadow:none!important;
+}
+.ser-interior-photo {
+  margin:0; aspect-ratio:1.25; background:#214439; border-radius:22px 10px 22px 10px;
+  overflow:hidden; position:relative;
+}
+.ser-interior-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;}
+.ser-unified .hero-nosotros .ser-interior-photo img{object-position:50% 48%;}
+.ser-unified .hero-contacto .ser-interior-photo{aspect-ratio:1.5;}
+.ser-unified .hero-contacto .hero-copy p:last-child{margin-bottom:0!important;}
+.ser-unified .hero-interior .service-hero-actions {
+  margin-top:24px; display:flex; flex-wrap:wrap; align-items:center; gap:18px;
+}
+.ser-unified .hero-interior .service-hero-phone{margin-top:14px!important;margin-bottom:0!important;font-size:14px!important;}
+.ser-unified .hero-interior .service-hero-form-link{font-size:13px;color:#fff;}
+/* Se conserva la geometría y el trazo verde de las ondas. */
+.ser-unified .leaf-shape path[stroke]{animation:none!important;stroke-dashoffset:0!important;}
+.ser-unified .hero-interior .leaf-shape {height:auto;bottom:-2px;}
+.ser-unified .hero-index .leaf-shape .fill-bg,
+.ser-unified .hero-servicios .leaf-shape .fill-bg,
+.ser-unified .hero-nosotros .leaf-shape .fill-bg,
+.ser-unified .hero-contacto .leaf-shape .fill-bg {fill:var(--ser-paper)!important;}
+/* Componentes de la misma familia: bordes finos, radios discretos, sin sombras ni brillos. */
+.ser-unified :is(.sp-card,.step,.trust-card,.nosotros-card,.promesa-box,.contacto-form-box,.contacto-info-box,.service-maintenance-lead,.client-proof-logo,.home-client-logo) {
+  box-shadow:none!important; border:1px solid var(--ser-line); border-radius:10px;
+  transition:border-color .18s ease; transform:none!important;
+}
+.ser-unified :is(.step,.trust-card,.nosotros-card):hover {box-shadow:none!important;transform:none!important;}
+.ser-unified .sp-card{border-radius:10px;}
+.ser-unified .sp-icon{border-radius:8px; background:#e8f2eb;}
+.ser-unified .sp-card-top{margin-bottom:18px;}
+.ser-unified :is(.step h3,.trust-card h3,.nosotros-card h3,.contacto-form-box h2,.info-item h3){color:var(--ser-ink);}
+.ser-unified :is(.process h2,.trust-section h2,.about-company h2,.valores h2,.home-clients h2,.client-proof h2,.mision-vision h2){
+  color:var(--ser-ink)!important; font-weight:700; letter-spacing:-.025em;
+  font-size:clamp(27px,3vw,36px);
+}
+.ser-unified :is(.step p,.trust-card p,.nosotros-card p,.nosotros-text p,.promesa-box li,.contacto-form-box p){
+  color:var(--ser-body); line-height:1.72;
+}
+.ser-unified .process,.ser-unified .valores{
+  background:var(--ser-paper); padding:clamp(45px,6.2vw,78px) 5%;
+}
+.ser-unified .steps{max-width:1150px;margin-inline:auto;gap:22px;}
+.ser-unified .step{background:transparent; text-align:left; padding:22px 18px; border:0; border-top:2px solid var(--ser-green); border-radius:0;}
+.ser-unified .step-number{width:auto;height:auto;line-height:1.2;display:inline-block;margin:0 0 14px;background:transparent;color:var(--ser-green);box-shadow:none;border-radius:0;font:700 24px/1.2 Montserrat,sans-serif;}
+.ser-unified .step :is(h3,p){text-align:left;}
+.ser-unified .trust-section{padding:clamp(44px,6vw,72px) 5%;background:#fff;}
+.ser-unified .trust-grid{gap:22px;}
+.ser-unified .trust-card{padding:25px;background:var(--ser-paper);text-align:left;}
+.ser-unified .trust-card :is(h3,p){text-align:left;}
+.ser-unified .home-clients{
+  padding:clamp(38px,5vw,60px) 0;background:#fff;border-block:1px solid var(--ser-line);
+}
+.ser-unified .home-client-grid {margin-top:25px;gap:14px;}
+.ser-unified .home-client-logo{min-height:90px;background:#fff;border-radius:8px;}
+.ser-unified .client-proof{background:var(--ser-soft);}
+.ser-unified .client-proof-logo{border-radius:8px;}
+.ser-unified .client-proof h2{font-size:clamp(22px,2.6vw,30px);}
+.ser-unified .ser-team-story,.ser-unified .sp-services{background:var(--ser-paper);}
+.ser-unified .ser-photo-frame{border-radius:12px;}
+.ser-unified .ser-team-copy h2{color:var(--ser-ink);}
+.ser-unified .about-company{background:var(--ser-paper);}
+.ser-unified .nosotros-card{padding:28px;text-align:left;}
+.ser-unified .nosotros-card :is(h3,p){text-align:left;}
+.ser-unified .nosotros-card .icon-circle{background:#e8f2eb;border-radius:8px;box-shadow:none;margin:0 0 16px;}
+.ser-unified .promesa-box{background:#edf5ef;}
+.ser-unified .valores .step{font:600 16px/1.4 Inter,sans-serif;}
+.ser-unified .service-detail{border-bottom:1px solid var(--ser-line);}
+.ser-unified .service-detail.bg-light{background:var(--ser-paper);}
+.ser-unified .service-text-side h2,.ser-unified .service-text-side h3{color:var(--ser-ink);letter-spacing:-.025em;}
+.ser-unified .service-text-side p{color:var(--ser-body);line-height:1.7;}
+.ser-unified :is(.service-tag,.feature-pills span,.specs-mini span){background:#edf5ef;color:var(--ser-ink);border-radius:6px;box-shadow:none;}
+.ser-unified .service-image-side>img,.ser-unified .gallery-container{border-radius:12px;box-shadow:none;}
+.ser-unified .slide-caption{background:var(--ser-dark)!important;box-shadow:none!important;border-radius:6px!important;}
+.ser-unified .gallery-container :is(.prev,.next){box-shadow:none!important;}
+.ser-unified .service-text-side .service-tag{font-size:12px;text-transform:none;}
+.ser-unified .hero-interior .btn-primary,.ser-unified .service-text-side :is(.btn-primary,.btn-secondary),
+.ser-unified .contacto-form-box .btn-primary{
+  background:var(--ser-green)!important;color:#fff!important;box-shadow:none!important;
+  border:1px solid #21834c!important; border-radius:8px!important; font-family:Inter,sans-serif;
+  font-weight:600; text-transform:none; font-size:15px!important; line-height:1.35;
+  padding:14px 20px!important; min-height:48px; max-width:100%; white-space:normal;
+}
+.ser-unified .hero-interior .btn-primary:hover,.ser-unified .service-text-side :is(.btn-primary,.btn-secondary):hover,
+.ser-unified .contacto-form-box .btn-primary:hover{background:#17683b!important;transform:none!important;}
+.ser-unified .cta-banner{background:var(--ser-dark)!important;color:#fff;box-shadow:none;padding:55px 5% 135px!important;}
+.ser-unified .cta-banner::before,.ser-unified .cta-banner::after{content:none;}
+.ser-unified .cta-content h2{font-size:clamp(28px,3vw,40px);text-shadow:none;color:#fff;letter-spacing:-.025em;}
+.ser-unified .cta-content p{color:#e4efe8;text-shadow:none;}
+.ser-unified .cta-buttons :is(.btn-cta-white,.btn-cta-outline){border-radius:8px;box-shadow:none;text-transform:none;font-weight:600;font-size:15px;min-height:48px;}
+.ser-unified .btn-cta-white{color:var(--ser-dark)!important;background:#fff!important;}
+.ser-unified .btn-cta-outline{color:#fff!important;border-color:#b5efca!important;background:transparent!important;}
+.ser-unified .cta-home .leaf-shape .fill-bg,.ser-unified .hero-nosotros~.cta-banner .leaf-shape .fill-bg{fill:var(--ser-dark)!important;}
+.ser-unified .main-footer{background:var(--ser-dark)!important;border-top:1px solid #39724e;}
+.ser-unified .footer-col h4{color:#fff;}
+.ser-unified .footer-col p,.ser-unified .footer-col li a,.ser-unified .footer-bottom{color:#c1d7cb;}
+.ser-unified .footer-logo-badge{box-shadow:none;border-radius:8px;border-color:#dce7df;}
+.ser-unified .footer-logo{border-radius:5px;}
+.ser-unified .footer-contact-card{background:#1b4438;border-color:#396957;border-radius:8px;}
+.ser-unified .footer-contact-card:hover{background:#235344;border-color:#b5efca;}
+.ser-unified .footer-contact-label{color:#bfd6ca;}
+.ser-unified .footer-contact-icon{background:#245540;color:#b5efca;}
+.ser-unified .footer-bottom{border-top-color:#365c4e;}
+.ser-unified .btn-top{background:#17683b!important;box-shadow:0 2px 8px #12382e20!important;width:44px!important;height:44px!important;left:16px!important;bottom:20px!important;}
+.ser-unified .whatsapp-float::before{animation:none!important;opacity:0!important;}
+.ser-unified .whatsapp-float{box-shadow:0 2px 8px #12382e25!important;}
+/* Cotización B2B. Mantener contacto real y envío voluntario por WhatsApp. */
+.ser-unified .contacto-section{background:var(--ser-paper);padding:clamp(42px,6vw,74px) 5%;}
+.ser-unified .contacto-container{max-width:1150px;gap:32px;align-items:start;}
+.ser-unified .contacto-form-box,.ser-unified .contacto-info-box{padding:clamp(22px,3vw,37px);background:#fff;}
+.ser-unified .contacto-form-box h2{text-align:left;font-size:clamp(25px,2.5vw,32px);margin-bottom:12px;}
+.ser-unified .contacto-form-box .ser-form-intro{margin:0 0 24px;color:var(--ser-body);}
+.ser-unified #contactForm{scroll-margin-top:240px!important;}
+.ser-unified .ser-form-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.ser-unified .form-group{margin-bottom:19px;}
+.ser-unified .form-group label{color:var(--ser-ink);font-family:Inter,sans-serif;font-size:14px;font-weight:600;}
+.ser-unified .form-group :is(input,textarea,select){font:400 16px/1.4 Inter,sans-serif;border:1px solid #afc8b8;border-radius:6px;background:#fff;color:var(--ser-ink);min-height:48px;}
+.ser-unified .form-group :is(input,textarea,select):focus{border-color:var(--ser-green);box-shadow:none;}
+.ser-unified .contacto-form-box .btn-primary{display:flex!important;align-items:center;justify-content:center;width:100%!important;max-width:none!important;margin:0!important;}
+.ser-unified .contact-channel-option{background:#f5f9f6;border-radius:8px;}
+.ser-unified .contact-channel-number{color:var(--ser-ink);}
+.ser-unified .map-container{box-shadow:none!important;border:1px solid var(--ser-line);border-radius:8px;}
+.ser-unified .ser-map-load{min-height:178px;border:0;background:#edf5ef;color:var(--ser-ink);border-radius:8px;}
+.ser-unified .ser-map-load > span:last-child{border-radius:8px;background:var(--ser-green);}
+.ser-unified .ser-map-frame{border-radius:8px!important;}
+@media(max-width:768px){
+  .ser-unified .hero.hero-interior{padding:36px 24px 90px!important;min-height:0!important;}
+  .ser-interior-inner{grid-template-columns:1fr;gap:25px;}
+  .ser-interior-photo{aspect-ratio:1.65;max-height:400px;}
+  .ser-unified .hero-interior .hero-copy h1{font-size:clamp(31px,8.6vw,42px)!important;}
+  .ser-unified .hero-interior .hero-copy p{font-size:15px!important;}
+  .ser-unified .hero-interior .service-hero-actions{align-items:flex-start;gap:14px;}
+  .ser-unified .hero-interior .service-hero-actions .btn-primary{margin:0!important;max-width:100%!important;min-width:0!important;}
+  .ser-unified .home-client-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ser-unified .home-client-logo{min-height:75px;}
+  .ser-unified .steps{gap:14px;}
+  .ser-unified .step{padding:16px 12px;}
+  .ser-unified .contacto-container{grid-template-columns:1fr;gap:22px;}
+  .ser-unified .ser-form-pair{grid-template-columns:1fr;gap:0;}
+  .ser-unified #contactForm{scroll-margin-top:230px!important;}
+  .ser-unified .cta-banner{padding:40px 22px 105px!important;}
+  .ser-unified .btn-top{width:42px!important;height:42px!important;bottom:16px!important;left:12px!important;}
+}
+@media(prefers-reduced-motion:reduce){.ser-unified *{scroll-behavior:auto!important;}}
+
+/* Ajustes finales de proporción y contraste. */
+.ser-unified .hero-nosotros .ser-interior-photo{aspect-ratio:1200/802;}
+.ser-unified .hero-nosotros .ser-interior-photo img{object-fit:contain;}
+.ser-unified .cta-home .leaf-shape .fill-bg,.ser-unified .hero-nosotros~.cta-banner .leaf-shape .fill-bg{fill:#0d2c25!important;}
+.ser-unified .main-footer{background:#0d2c25!important;}
+@media(max-width:480px){.ser-unified .contact-channel-grid{grid-template-columns:1fr;}.ser-unified .nosotros-grid,.ser-unified .trust-grid,.ser-unified .process .steps{grid-template-columns:minmax(0,1fr);}.ser-unified .valores .steps{grid-template-columns:repeat(2,minmax(0,1fr));}.ser-unified .whatsapp-float{width:52px;height:52px;right:14px;bottom:16px;}}
