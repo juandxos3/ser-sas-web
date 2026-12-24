@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="menu.css?v=20261013-all-seams">
   <script src="ser-metrics.js?v=20261019-ga4" defer></script>
   <script src="quote-prefill.js?v=20261019-services" defer></script>
-  <link rel="stylesheet" href="ser-identidad.css?v=20261224-unidad">
+  <link rel="stylesheet" href="ser-identidad.css?v=20261224-mapa">
 </head>
 
 <body class="ser-unified">
@@ -137,16 +137,6 @@
     </select>
   </div>
 
-  <div class="ser-form-pair">
-    <div class="form-group">
-      <label for="cliente_cantidad">Cantidad o volumen (opcional)</label>
-      <input type="text" id="cliente_cantidad" placeholder="Ej. 10 unidades o 2 m³" maxlength="100">
-    </div>
-    <div class="form-group">
-      <label for="cliente_duracion">Duración o frecuencia (opcional)</label>
-      <input type="text" id="cliente_duracion" placeholder="Ej. 3 meses o 2 veces por semana" maxlength="100">
-    </div>
-  </div>
   <div class="form-group">
     <label for="cliente_mensaje">Detalles del proyecto</label>
     <textarea id="cliente_mensaje" rows="4" placeholder="Cuéntanos sobre tu proyecto..."></textarea>
@@ -187,12 +177,13 @@
         </div>
 
         <div class="map-container">
-  <button class="ser-map-load" type="button"><strong>Campo Rubiales, Meta</strong><span>Ver mapa interactivo</span></button>
-  <iframe class="ser-map-frame" title="Ubicación de Campo Rubiales" hidden 
+  <button class="ser-map-load" type="button" aria-controls="ser-map-frame"><strong>Campo Rubiales, Meta</strong><span>Ver mapa interactivo</span></button>
+  <p id="ser-map-status" class="ser-map-status" role="status" hidden>Cargando mapa de Campo Rubiales…</p>
+  <iframe id="ser-map-frame" class="ser-map-frame" title="Ubicación de Campo Rubiales" hidden 
     data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15919.167018318187!2d-71.4545536!3d3.7877732!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e1ec7ece517a879%3A0xf48d97e647c72d70!2sCAMPO%20RUBIALES!5e0!3m2!1ses!2sco!4v1715800000000!5m2!1ses!2sco" 
-    width="100%" height="350" style="border:0; border-radius: 20px;" allowfullscreen="" loading="lazy">
+    width="100%" height="350" style="border:0; border-radius: 20px;" allowfullscreen="" loading="eager">
   </iframe>
-  <noscript><a href="https://www.google.com/maps/search/?api=1&amp;query=Campo+Rubiales+Meta" target="_blank" rel="noopener noreferrer">Ver Campo Rubiales en Google Maps</a></noscript>
+  <p class="ser-map-fallback"><a href="https://maps.google.com/maps?ll=3.787773,-71.454554&amp;z=14&amp;t=m&amp;hl=es&amp;gl=CO&amp;mapclient=embed&amp;cid=17621907932273126768" target="_blank" rel="noopener noreferrer">Abrir Campo Rubiales en Google Maps</a></p>
   <p style="text-align: center; margin-top: 10px; color: #64748b; font-size: 0.9rem;">
     Foco principal de atención: Campo Rubiales. También atendemos solicitudes en Puerto Gaitán.
   </p>
@@ -278,8 +269,6 @@ function enviarAWhatsApp() {
   const servicio = document.getElementById('cliente_servicio').value;
   const mensaje = document.getElementById('cliente_mensaje').value.trim();
   const empresa = document.getElementById('cliente_empresa').value.trim();
-  const cantidad = document.getElementById('cliente_cantidad').value.trim();
-  const duracion = document.getElementById('cliente_duracion').value.trim();
   const form = document.getElementById('contactForm');
   const telefonoEmpresa = "573204247437"; // Tu número
 
@@ -297,8 +286,6 @@ function enviarAWhatsApp() {
                 `*Teléfono:* ${telefono}\n` +
                 `*Ubicación del proyecto:* ${zona}\n` +
                 `*Servicio:* ${servicio}\n` +
-                (cantidad ? `*Cantidad/volumen:* ${cantidad}\n` : '') +
-                (duracion ? `*Duración/frecuencia:* ${duracion}\n` : '') +
                 `*Mensaje:* ${mensaje || 'Sin mensaje adicional'}`;
 
   // 4. Creamos la URL de WhatsApp
@@ -310,7 +297,7 @@ function enviarAWhatsApp() {
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 </script>
-  <script src="menu.js?v=20261019-performance" defer></script>
+  <script src="menu.js?v=20261224-mapa" defer></script>
 
 </body>
 </html>

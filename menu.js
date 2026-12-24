@@ -88,12 +88,31 @@
   setOpen(false, false);
 })();
 
-// Cargar Google Maps únicamente cuando se solicita.
+// Cargar Google Maps únicamente cuando se solicita; mantener un enlace alternativo.
 (() => {
   const button = document.querySelector('.ser-map-load');
   const frame = document.querySelector('.ser-map-frame');
+  const status = document.getElementById('ser-map-status');
   if (!button || !frame) return;
   button.addEventListener('click', () => {
+    if (status) {
+      status.hidden = false;
+      status.textContent = 'Cargando mapa de Campo Rubiales…';
+    }
+    const timer = window.setTimeout(() => {
+      if (status && !status.hidden) status.textContent = 'Si el mapa tarda, usa el enlace a Google Maps.';
+    }, 10000);
+    frame.addEventListener('load', () => {
+      window.clearTimeout(timer);
+      if (status) status.hidden = true;
+    }, {once: true});
+    frame.addEventListener('error', () => {
+      window.clearTimeout(timer);
+      if (status) {
+        status.hidden = false;
+        status.textContent = 'No se pudo cargar el mapa. Usa el enlace a Google Maps.';
+      }
+    }, {once: true});
     frame.src = frame.dataset.mapSrc;
     frame.hidden = false;
     button.hidden = true;

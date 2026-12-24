@@ -190,3 +190,11 @@
 .ser-unified .cta-home .leaf-shape .fill-bg,.ser-unified .hero-nosotros~.cta-banner .leaf-shape .fill-bg{fill:#0d2c25!important;}
 .ser-unified .main-footer{background:#0d2c25!important;}
 @media(max-width:480px){.ser-unified .contact-channel-grid{grid-template-columns:1fr;}.ser-unified .nosotros-grid,.ser-unified .trust-grid,.ser-unified .process .steps{grid-template-columns:minmax(0,1fr);}.ser-unified .valores .steps{grid-template-columns:repeat(2,minmax(0,1fr));}.ser-unified .whatsapp-float{width:52px;height:52px;right:14px;bottom:16px;}}
+
+/* Mensaje de carga y acceso directo; el mapa sigue siendo bajo demanda. */
+.ser-unified .ser-map-status,.ser-unified .ser-map-fallback{padding:12px 14px;margin:0;text-align:center;font:400 13px/1.5 Inter,sans-serif;color:var(--ser-body);}
+.ser-unified .ser-map-status[hidden]{display:none;}
+.ser-unified .ser-map-fallback{border-top:1px solid var(--ser-line);}
+.ser-unified .ser-map-fallback a{color:#17683b;text-decoration:underline;text-underline-offset:3px;font-weight:600;}
+.ser-unified .ser-map-frame{display:block;width:100%;height:350px;}
+.ser-unified .ser-map-frame[hidden]{display:none;}
